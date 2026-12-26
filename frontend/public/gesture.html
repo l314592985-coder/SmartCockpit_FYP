@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>手势诊断</title>
+<style>body{background:#0a1423;color:#eff6ff;font:17px/1.6 system-ui;margin:5vh auto;width:min(92%,640px)}h1{font-size:26px}canvas{width:100%;background:#142338;border-radius:14px}strong{color:#60efce}p{color:#b4c8df}#result{font-size:22px}</style>
+<h1>手势诊断</h1><div id="status">连接中</div>
+<canvas width="640" height="360"></canvas>
+<strong id="result"></strong><div id="info"></div>
+<p>保留一个座舱页面，在 Settings 连接并打开摄像头。蓝点代表食指指尖。水平划过后停住约 0.3 秒。此页只读取状态，不创建新会话。</p>
+<script>
+const el=id=>document.getElementById(id),ctx=document.querySelector('canvas').getContext('2d');
+let path=[];
+async function poll(){
+try{
+const c=(await(await fetch('/api/health',{cache:'no-store'})).json()).camera,g=c.gesture;
+el('status').textContent=c.error|| (c.status==='ready'?(c.hand?'已检测到手':'未检测到手')+(g?.moving?' · 正在跟踪动作':''):'摄像头 '+c.status);
+el('result').textContent=g?'识别次数 '+g.count+'　最近指令 '+g.last:'等待摄像头数据';
+el('info').textContent=g?.note||'';
+ctx.clearRect(0,0,640,360);
+if(g?.tip){
+path.push(g.tip);path=path.slice(-16);
+path.forEach(([x,y],i)=>{ctx.fillStyle='rgba(89,196,255,'+((i+1)/path.length)+')';ctx.beginPath();ctx.arc(x*640,y*360,3+6*(i+1)/path.length,0,2*Math.PI);ctx.fill()})
+}else path=[];
+}catch{el('status').textContent='无法连接，请检查 START.command';el('result').textContent=el('info').textContent='';ctx.clearRect(0,0,640,360)}
+setTimeout(poll,90)}
+poll()
+</script></html>

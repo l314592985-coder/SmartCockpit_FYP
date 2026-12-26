@@ -1,0 +1,50 @@
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.npm-cache/
+frontend/.vite/
+
+# Local runtime
+runtime/
+
+# Camera models
+models/*.task
+
+# Local database and logs
+data/
+*.jsonl
+*.log
+*.sqlite
+*.sqlite3
+
+# Credentials
+.env
+.env.*
+*.env
+*.pem
+*.key
+database.env
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# Editor settings
+.vscode/
+.idea/
+
+# Previous update backups
+UI_Backup/
+GestureBackup.*/
+GestureBackup*/
+
+# Local archives
+*.zip
+*.tar.gz
